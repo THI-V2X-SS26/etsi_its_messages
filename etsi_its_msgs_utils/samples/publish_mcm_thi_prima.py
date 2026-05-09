@@ -35,7 +35,7 @@ class Publisher(Node):
     def __init__(self):
 
         super().__init__("mcm_thi_prima_publisher")
-        topic = "/etsi_its_conversion/mcm_thi_prima/in"
+        topic = "mcm_received"
         self.publisher = self.create_publisher(MCM, topic, 1)
         self.timer = self.create_timer(1.0, self.publish)
 
@@ -50,8 +50,8 @@ class Publisher(Node):
         msg.mcm.generation_delta_time.value = int(utils.get_t_its(self.get_clock().now().nanoseconds) % 65536)
 
         msg.mcm.mcm_parameters.basic_container_mcm.station_type.value = msg.mcm.mcm_parameters.basic_container_mcm.station_type.PASSENGER_CAR
-        msg.mcm.mcm_parameters.basic_container_mcm.reference_position.latitude.value = int(1e7 * 48.765922)
-        msg.mcm.mcm_parameters.basic_container_mcm.reference_position.longitude.value = int(1e7 * 11.434697)
+        msg.mcm.mcm_parameters.basic_container_mcm.reference_position.latitude.value = int(1e7 * 48.773690)
+        msg.mcm.mcm_parameters.basic_container_mcm.reference_position.longitude.value = int(1e7 * 11.432248)
 
         
         intention_sharing_container = IntentionSharingContainer()                
@@ -65,14 +65,41 @@ class Publisher(Node):
         intention_sharing_container.lane_position_is_present = False
         
         #add at least 1 trajactory
-        veh_traj = TrajectoryPointMCM()
-        veh_traj.delta_longitudinal_position.value = 0
-        veh_traj.delta_lateral_position.value = 0
-        veh_traj.delta_heading.value = 0
-        veh_traj.delta_time.value = 1
+        veh_traj1 = TrajectoryPointMCM()
+        veh_traj1.delta_longitudinal_position.value = 1000
+        veh_traj1.delta_lateral_position.value = 0
+        veh_traj1.delta_heading.value = 0
+        veh_traj1.delta_time.value = 1
+        intention_sharing_container.planned_trajectory.array.append(veh_traj1)
         
-        intention_sharing_container.planned_trajectory.array.append(veh_traj)
+        veh_traj2 = TrajectoryPointMCM()
+        veh_traj2.delta_longitudinal_position.value = 2000
+        veh_traj2.delta_lateral_position.value = 0
+        veh_traj2.delta_heading.value = 0
+        veh_traj2.delta_time.value = 2
+        intention_sharing_container.planned_trajectory.array.append(veh_traj2)
         
+        veh_traj3 = TrajectoryPointMCM()
+        veh_traj3.delta_longitudinal_position.value = 3000
+        veh_traj3.delta_lateral_position.value = 0
+        veh_traj3.delta_heading.value = 0
+        veh_traj3.delta_time.value = 3
+        intention_sharing_container.planned_trajectory.array.append(veh_traj3)
+        
+        veh_traj4 = TrajectoryPointMCM()
+        veh_traj4.delta_longitudinal_position.value = 4000
+        veh_traj4.delta_lateral_position.value = 0
+        veh_traj4.delta_heading.value = 0
+        veh_traj4.delta_time.value = 4
+        intention_sharing_container.planned_trajectory.array.append(veh_traj4)
+        
+        veh_traj5 = TrajectoryPointMCM()
+        veh_traj5.delta_longitudinal_position.value = 5000
+        veh_traj5.delta_lateral_position.value = 0
+        veh_traj5.delta_heading.value = 0
+        veh_traj5.delta_time.value = 5
+        intention_sharing_container.planned_trajectory.array.append(veh_traj5)
+                
         msg.mcm.mcm_parameters.intention_sharing_container = intention_sharing_container
         self.get_logger().info(f"Publishing MCM (PRIMA)")
         self.publisher.publish(msg)
