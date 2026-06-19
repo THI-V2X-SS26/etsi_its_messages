@@ -186,6 +186,8 @@ if(${ROS_VERSION} EQUAL 2)
     "msg/YawRate.msg"
     "msg/YawRateConfidence.msg"
     "msg/YawRateValue.msg"
+    "msg/MapMsg.msg"
+    "msg/GpsCoordinate.msg"
   )
 
   rosidl_generate_interfaces(${PROJECT_NAME}
